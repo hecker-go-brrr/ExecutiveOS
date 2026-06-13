@@ -10,6 +10,8 @@
   </head>
   <body>
     <main class="app-shell">
+
+      <!-- TITLE SCREEN -->
       <section class="title-screen" id="titleScreen" aria-label="StartupOS title screen">
         <div class="title-skyline"></div>
         <div class="title-card">
@@ -20,12 +22,14 @@
         </div>
       </section>
 
+      <!-- BOARDROOM -->
       <section class="boardroom-stage" id="boardroomStage" aria-label="StartupOS executive boardroom">
         <div class="day-night" aria-hidden="true"></div>
         <div class="skyline" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
 
+        <!-- HUD TOP LEFT -->
         <div class="hud top-left">
           <div class="level-badge">NY</div>
           <div class="commander">
@@ -34,12 +38,14 @@
           </div>
         </div>
 
+        <!-- HUD TOP RIGHT -->
         <div class="hud top-right resources" aria-label="Startup resources">
           <div><span>Runway</span><strong id="runway">18 mo</strong></div>
           <div><span>Signal</span><strong id="signal">82%</strong></div>
           <div><span>Verdict</span><strong id="verdict">Ready</strong></div>
         </div>
 
+        <!-- LEFT DOCK -->
         <nav class="side-dock left-dock" aria-label="Meeting controls">
           <button class="dock-button active" type="button" title="Boardroom">BR</button>
           <button class="dock-button" type="button" title="Market intelligence">MK</button>
@@ -47,12 +53,15 @@
           <button class="dock-button" type="button" title="Finance model">FN</button>
         </nav>
 
+        <!-- RIGHT DOCK -->
         <nav class="side-dock right-dock" aria-label="Output controls">
           <button class="dock-button pale" id="historyButton" type="button" title="History">HS</button>
           <button class="dock-button pale" id="themeButton" type="button" title="Lighting">LT</button>
-          <button class="dock-button gold" id="exportButton" type="button" title="Export">EX</button>
+          <button class="dock-button pale" id="muteButton" type="button" title="Mute agents">AU</button>
+          <button class="dock-button gold" id="exportButton" type="button" title="Export transcript">EX</button>
         </nav>
 
+        <!-- OFFICE MAP -->
         <section class="office-map" aria-label="Agent boardroom map">
           <div class="floor-grid"></div>
           <div class="glass-wall north"></div>
@@ -71,38 +80,50 @@
           <div class="office-pod radar"><span>Market</span></div>
           <div class="office-pod legal-room"><span>Legal</span></div>
 
-          <button class="agent" data-agent="ceo" style="--x: 49%; --y: 24%" type="button" aria-label="Open CEO details">
+          <!-- CEO -->
+          <button class="agent" data-agent="ceo" style="--x:49%;--y:24%" type="button" aria-label="Victoria Reeves — CEO">
             <span class="bubble"></span>
             <span class="avatar suit-red"><i></i></span>
-            <span class="nameplate">CEO</span>
+            <span class="nameplate"><b>Victoria</b><small>CEO</small></span>
           </button>
-          <button class="agent" data-agent="cto" style="--x: 64%; --y: 39%" type="button" aria-label="Open CTO details">
+
+          <!-- CTO -->
+          <button class="agent" data-agent="cto" style="--x:64%;--y:39%" type="button" aria-label="Marcus Chen — CTO">
             <span class="bubble"></span>
             <span class="avatar suit-blue"><i></i></span>
-            <span class="nameplate">CTO</span>
+            <span class="nameplate"><b>Marcus</b><small>CTO</small></span>
           </button>
-          <button class="agent" data-agent="cfo" style="--x: 55%; --y: 65%" type="button" aria-label="Open CFO details">
+
+          <!-- CFO -->
+          <button class="agent" data-agent="cfo" style="--x:55%;--y:65%" type="button" aria-label="Jordan Williams — CFO">
             <span class="bubble"></span>
             <span class="avatar suit-green"><i></i></span>
-            <span class="nameplate">CFO</span>
+            <span class="nameplate"><b>Jordan</b><small>CFO</small></span>
           </button>
-          <button class="agent" data-agent="cmo" style="--x: 34%; --y: 56%" type="button" aria-label="Open CMO details">
+
+          <!-- CMO -->
+          <button class="agent" data-agent="cmo" style="--x:34%;--y:56%" type="button" aria-label="Priya Nair — CMO">
             <span class="bubble"></span>
             <span class="avatar suit-gold"><i></i></span>
-            <span class="nameplate">CMO</span>
+            <span class="nameplate"><b>Priya</b><small>CMO</small></span>
           </button>
-          <button class="agent" data-agent="market" style="--x: 35%; --y: 31%" type="button" aria-label="Open Market details">
+
+          <!-- Market -->
+          <button class="agent" data-agent="market" style="--x:35%;--y:31%" type="button" aria-label="Sam Torres — Market">
             <span class="bubble"></span>
             <span class="avatar suit-purple"><i></i></span>
-            <span class="nameplate">Market</span>
+            <span class="nameplate"><b>Sam</b><small>Market</small></span>
           </button>
-          <button class="agent" data-agent="legal" style="--x: 68%; --y: 59%" type="button" aria-label="Open Legal details">
+
+          <!-- Legal -->
+          <button class="agent" data-agent="legal" style="--x:68%;--y:59%" type="button" aria-label="Alex Okafor — Legal">
             <span class="bubble"></span>
             <span class="avatar suit-gray"><i></i></span>
-            <span class="nameplate">Legal</span>
+            <span class="nameplate"><b>Alex</b><small>Legal</small></span>
           </button>
         </section>
 
+        <!-- COMMAND PANEL -->
         <section class="command-panel" aria-label="Startup idea input">
           <div class="panel-header">
             <div>
@@ -114,30 +135,42 @@
               <small>Score</small>
             </div>
           </div>
-          <label for="ideaInput">Startup idea</label>
-          <textarea id="ideaInput">An AI co-founder that turns a rough startup idea into debate, MVP specs, GTM strategy, and an investor-ready pitch.</textarea>
+
+          <label for="ideaInput">Your startup idea</label>
+          <textarea id="ideaInput" rows="3">An AI co-founder that turns a rough startup idea into debate, MVP specs, GTM strategy, and an investor-ready pitch.</textarea>
+
+          <!-- Progress bar (hidden until loading) -->
+          <div id="progressBar" class="progress-bar" hidden>
+            <div class="progress-fill"></div>
+          </div>
+
           <div class="actions">
             <button id="startButton" type="button">Start AI Meeting</button>
-            <button id="nextButton" class="secondary" type="button">Next Line</button>
+            <button id="nextButton" class="secondary" type="button">Skip</button>
           </div>
+
           <div class="api-row">
             <label class="api-key-field" for="apiKeyInput">
               <span>Groq key override</span>
-              <input id="apiKeyInput" type="password" autocomplete="off" placeholder="Optional for this session" />
+              <input id="apiKeyInput" type="password" autocomplete="off" placeholder="Optional — server key auto-loaded" />
             </label>
             <button id="saveKeyButton" type="button">Use</button>
           </div>
+
           <div class="tabs" role="tablist" aria-label="Meeting views">
             <button class="tab active" data-tab="brief" type="button">Brief</button>
             <button class="tab" data-tab="risks" type="button">Risks</button>
             <button class="tab" data-tab="plan" type="button">Plan</button>
+            <button class="tab" data-tab="report" type="button">Report</button>
           </div>
+
           <div class="output-card" id="outputCard">
-            <strong>CEO readout</strong>
-            <p>The room is ready. Give them a thesis and they will fight for the cleanest path to revenue.</p>
+            <strong>What happens here</strong>
+            <p>Six AI operators debate your startup idea and produce a structured verdict. Add a Groq key for live AI or the server key auto-loads.</p>
           </div>
         </section>
 
+        <!-- TRANSCRIPT -->
         <section class="transcript" aria-label="Boardroom transcript">
           <div class="transcript-title">
             <span>Live Dialogue</span>
@@ -146,24 +179,90 @@
           <ol id="transcriptList"></ol>
         </section>
 
+        <!-- AGENT DRAWER -->
         <aside class="agent-drawer" id="agentDrawer" aria-label="Agent details" aria-hidden="true">
-          <button class="drawer-close" id="drawerClose" type="button" aria-label="Close agent details">X</button>
+          <button class="drawer-close" id="drawerClose" type="button" aria-label="Close">X</button>
           <p id="drawerRole">Agent</p>
           <h2 id="drawerName">CEO</h2>
           <div class="drawer-section">
-            <strong>Public prompt</strong>
+            <strong>Character</strong>
             <p id="drawerPrompt"></p>
           </div>
           <div class="drawer-section">
-            <strong>Strategy rationale</strong>
+            <strong>Reasoning</strong>
             <p id="drawerReasoning"></p>
           </div>
           <div class="drawer-section">
-            <strong>Last contribution</strong>
-            <p id="drawerLastLine">No line yet.</p>
+            <strong>Last spoken</strong>
+            <p id="drawerLastLine">This agent hasn't spoken yet.</p>
           </div>
         </aside>
       </section>
+
+      <!-- END SCREEN -->
+      <div class="end-screen" id="endScreen" hidden>
+        <div class="end-backdrop"></div>
+        <div class="end-card">
+          <div class="end-verdict-wrap">
+            <div class="end-verdict-badge" id="endVerdictBadge">
+              <span id="endVerdictTitle">FUNDABLE</span>
+              <small id="endVerdictTag">The room is in.</small>
+            </div>
+            <div class="end-score-circle">
+              <span id="endScore">87</span>
+              <small>/ 100</small>
+            </div>
+          </div>
+
+          <p id="endSummary" class="end-summary"></p>
+
+          <!-- Animated agents row -->
+          <div class="end-agents">
+            <div class="end-agent" data-agent="ceo">
+              <span class="avatar suit-red"><i></i></span>
+              <span class="end-nameplate">Victoria<br><small>CEO</small></span>
+            </div>
+            <div class="end-agent" data-agent="market">
+              <span class="avatar suit-purple"><i></i></span>
+              <span class="end-nameplate">Sam<br><small>Market</small></span>
+            </div>
+            <div class="end-agent" data-agent="cto">
+              <span class="avatar suit-blue"><i></i></span>
+              <span class="end-nameplate">Marcus<br><small>CTO</small></span>
+            </div>
+            <div class="end-agent" data-agent="cfo">
+              <span class="avatar suit-green"><i></i></span>
+              <span class="end-nameplate">Jordan<br><small>CFO</small></span>
+            </div>
+            <div class="end-agent" data-agent="cmo">
+              <span class="avatar suit-gold"><i></i></span>
+              <span class="end-nameplate">Priya<br><small>CMO</small></span>
+            </div>
+            <div class="end-agent" data-agent="legal">
+              <span class="avatar suit-gray"><i></i></span>
+              <span class="end-nameplate">Alex<br><small>Legal</small></span>
+            </div>
+          </div>
+
+          <span id="endGroqBadge" class="groq-badge"></span>
+
+          <div class="end-actions">
+            <button id="showReportButton" type="button" class="btn-report">View Report</button>
+            <button id="newMeetingButton" type="button" class="btn-new">New Meeting</button>
+          </div>
+        </div>
+
+        <!-- Report overlay inside end screen -->
+        <div class="report-overlay" id="reportOverlay" hidden>
+          <div class="report-panel">
+            <button class="report-close" id="reportClose" type="button">X</button>
+            <h2>Boardroom Report</h2>
+            <div id="reportSections" class="report-body"></div>
+            <button id="exportReportButton" type="button" class="btn-export">Export to Clipboard</button>
+          </div>
+        </div>
+      </div>
+
     </main>
     <script src="./app.js"></script>
   </body>
