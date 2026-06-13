@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101519" />
+    <title>StartupOS Boardroom</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="title-screen" id="titleScreen" aria-label="StartupOS title screen">
+        <div class="title-skyline"></div>
+        <div class="title-card">
+          <p>Manhattan Executive Simulation</p>
+          <h1>StartupOS</h1>
+          <span>Six AI operators. One boardroom. No mercy for weak ideas.</span>
+          <button id="enterAppButton" type="button">Enter Boardroom</button>
+        </div>
+      </section>
+
+      <section class="boardroom-stage" id="boardroomStage" aria-label="StartupOS executive boardroom">
+        <div class="day-night" aria-hidden="true"></div>
+        <div class="skyline" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="hud top-left">
+          <div class="level-badge">NY</div>
+          <div class="commander">
+            <strong>StartupOS</strong>
+            <span id="statusLine">Boardroom idle</span>
+          </div>
+        </div>
+
+        <div class="hud top-right resources" aria-label="Startup resources">
+          <div><span>Runway</span><strong id="runway">18 mo</strong></div>
+          <div><span>Signal</span><strong id="signal">82%</strong></div>
+          <div><span>Verdict</span><strong id="verdict">Ready</strong></div>
+        </div>
+
+        <nav class="side-dock left-dock" aria-label="Meeting controls">
+          <button class="dock-button active" type="button" title="Boardroom">BR</button>
+          <button class="dock-button" type="button" title="Market intelligence">MK</button>
+          <button class="dock-button" type="button" title="Product plan">PR</button>
+          <button class="dock-button" type="button" title="Finance model">FN</button>
+        </nav>
+
+        <nav class="side-dock right-dock" aria-label="Output controls">
+          <button class="dock-button pale" id="historyButton" type="button" title="History">HS</button>
+          <button class="dock-button pale" id="themeButton" type="button" title="Lighting">LT</button>
+          <button class="dock-button gold" id="exportButton" type="button" title="Export">EX</button>
+        </nav>
+
+        <section class="office-map" aria-label="Agent boardroom map">
+          <div class="floor-grid"></div>
+          <div class="glass-wall north"></div>
+          <div class="glass-wall east"></div>
+          <div class="conference-table">
+            <div class="table-core">
+              <span>Boardroom</span>
+              <strong id="liveState">LIVE</strong>
+            </div>
+          </div>
+
+          <div class="office-pod hq"><span>Strategy</span></div>
+          <div class="office-pod lab"><span>Build</span></div>
+          <div class="office-pod vault"><span>Capital</span></div>
+          <div class="office-pod launch"><span>Launch</span></div>
+          <div class="office-pod radar"><span>Market</span></div>
+          <div class="office-pod legal-room"><span>Legal</span></div>
+
+          <button class="agent" data-agent="ceo" style="--x: 49%; --y: 24%" type="button" aria-label="Open CEO details">
+            <span class="bubble"></span>
+            <span class="avatar suit-red"><i></i></span>
+            <span class="nameplate">CEO</span>
+          </button>
+          <button class="agent" data-agent="cto" style="--x: 64%; --y: 39%" type="button" aria-label="Open CTO details">
+            <span class="bubble"></span>
+            <span class="avatar suit-blue"><i></i></span>
+            <span class="nameplate">CTO</span>
+          </button>
+          <button class="agent" data-agent="cfo" style="--x: 55%; --y: 65%" type="button" aria-label="Open CFO details">
+            <span class="bubble"></span>
+            <span class="avatar suit-green"><i></i></span>
+            <span class="nameplate">CFO</span>
+          </button>
+          <button class="agent" data-agent="cmo" style="--x: 34%; --y: 56%" type="button" aria-label="Open CMO details">
+            <span class="bubble"></span>
+            <span class="avatar suit-gold"><i></i></span>
+            <span class="nameplate">CMO</span>
+          </button>
+          <button class="agent" data-agent="market" style="--x: 35%; --y: 31%" type="button" aria-label="Open Market details">
+            <span class="bubble"></span>
+            <span class="avatar suit-purple"><i></i></span>
+            <span class="nameplate">Market</span>
+          </button>
+          <button class="agent" data-agent="legal" style="--x: 68%; --y: 59%" type="button" aria-label="Open Legal details">
+            <span class="bubble"></span>
+            <span class="avatar suit-gray"><i></i></span>
+            <span class="nameplate">Legal</span>
+          </button>
+        </section>
+
+        <section class="command-panel" aria-label="Startup idea input">
+          <div class="panel-header">
+            <div>
+              <p>Executive War Room</p>
+              <h2>StartupOS</h2>
+            </div>
+            <div class="score-medal">
+              <span id="score">87</span>
+              <small>Score</small>
+            </div>
+          </div>
+          <label for="ideaInput">Startup idea</label>
+          <textarea id="ideaInput">An AI co-founder that turns a rough startup idea into debate, MVP specs, GTM strategy, and an investor-ready pitch.</textarea>
+          <div class="actions">
+            <button id="startButton" type="button">Start AI Meeting</button>
+            <button id="nextButton" class="secondary" type="button">Next Line</button>
+          </div>
+          <div class="api-row">
+            <label class="api-key-field" for="apiKeyInput">
+              <span>Groq key override</span>
+              <input id="apiKeyInput" type="password" autocomplete="off" placeholder="Optional for this session" />
+            </label>
+            <button id="saveKeyButton" type="button">Use</button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Meeting views">
+            <button class="tab active" data-tab="brief" type="button">Brief</button>
+            <button class="tab" data-tab="risks" type="button">Risks</button>
+            <button class="tab" data-tab="plan" type="button">Plan</button>
+          </div>
+          <div class="output-card" id="outputCard">
+            <strong>CEO readout</strong>
+            <p>The room is ready. Give them a thesis and they will fight for the cleanest path to revenue.</p>
+          </div>
+        </section>
+
+        <section class="transcript" aria-label="Boardroom transcript">
+          <div class="transcript-title">
+            <span>Live Dialogue</span>
+            <strong id="round">Round 1</strong>
+          </div>
+          <ol id="transcriptList"></ol>
+        </section>
+
+        <aside class="agent-drawer" id="agentDrawer" aria-label="Agent details" aria-hidden="true">
+          <button class="drawer-close" id="drawerClose" type="button" aria-label="Close agent details">X</button>
+          <p id="drawerRole">Agent</p>
+          <h2 id="drawerName">CEO</h2>
+          <div class="drawer-section">
+            <strong>Public prompt</strong>
+            <p id="drawerPrompt"></p>
+          </div>
+          <div class="drawer-section">
+            <strong>Strategy rationale</strong>
+            <p id="drawerReasoning"></p>
+          </div>
+          <div class="drawer-section">
+            <strong>Last contribution</strong>
+            <p id="drawerLastLine">No line yet.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

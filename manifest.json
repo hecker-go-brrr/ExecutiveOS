@@ -1,0 +1,9 @@
+{
+  "name": "StartupOS Boardroom",
+  "short_name": "StartupOS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#101519",
+  "theme_color": "#101519",
+  "description": "A native-feeling AI boardroom app for debating startup ideas."
+}

@@ -1,0 +1,22 @@
+{
+  "name": "startupos-boardroom",
+  "version": "0.2.0",
+  "private": true,
+  "description": "StartupOS Manhattan boardroom app with Groq AI agents and PostgreSQL persistence.",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "desktop": "electron .",
+    "dev": "node backend/server.js",
+    "health": "node -e \"fetch('http://127.0.0.1:4173/api/health').then(r=>r.json()).then(console.log)\""
+  },
+  "dependencies": {
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
